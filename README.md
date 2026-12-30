@@ -1,22 +1,29 @@
 Word Solver
-==============
+===========
 
-A web app to solve simple words games.
+A static web app to solve simple word games, deployed on Cloudflare Workers Static Assets at https://words.holden.dev.
 
-## Local Testing
+## Development
 
-Natively:
+Requires [Bun](https://bun.sh) for building/testing and Node.js 22.18+ (24 recommended) for Cloudflare's `cf` CLI.
 
 ```bash
-bazel run :words -- --port=9090
+bun install
+bun run dev
 ```
 
-With docker:
+## Testing & Building
 
 ```bash
-bazel build //:words_tarball
-docker load --input $(bazel cquery --output=files //:words_tarball)
-docker run --rm -p 9090:80 words:latest
+bun test
+bun run build
+```
+
+## Deployment
+
+```bash
+bun run deploy:dry-run
+bun run deploy
 ```
 
 ## Credits

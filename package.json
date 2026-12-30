@@ -1,0 +1,15 @@
+{
+  "name": "words",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun web/index.html",
+    "test": "bun test",
+    "build": "rm -rf dist && bun build web/index.html --outdir=dist --minify",
+    "deploy:dry-run": "bun run build && npx cf deploy dist --dry-run",
+    "deploy": "bun run build && npx cf deploy dist"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
+  }
+}
