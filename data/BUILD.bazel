@@ -1,9 +1,0 @@
-load("@rules_go//go:def.bzl", "go_library")
-
-go_library(
-    name = "data",
-    srcs = ["data.go"],
-    embedsrcs = ["words.txt"],
-    importpath = "github.com/hulkholden/words/data",
-    visibility = ["//visibility:public"],
-)

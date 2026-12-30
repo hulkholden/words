@@ -1,3 +1,5 @@
-/bazel-*
+node_modules/
+dist/
+.cloudflare/
 .DS_Store
 localnotes.txt
